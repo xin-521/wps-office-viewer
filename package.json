@@ -2,7 +2,7 @@
   "name": "office-viewer",
   "displayName": "Office 文档查看 (WPS/MS Office)",
   "description": "在 VS Code 中打开 Word/Excel/PPT 时启动 WPS 或 Microsoft Office，并在编辑器区域显示关联面板",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "publisher": "zeroxin",
   "icon": "icon.ico",
   "repository": {
@@ -16,6 +16,9 @@
   "engines": {
     "vscode": "^1.85.0"
   },
+  "os": [
+    "win32"
+  ],
   "categories": [
     "Other",
     "Visualization"
@@ -57,16 +60,82 @@
             "filenamePattern": "*.docx"
           },
           {
+            "filenamePattern": "*.docm"
+          },
+          {
+            "filenamePattern": "*.dot"
+          },
+          {
+            "filenamePattern": "*.dotx"
+          },
+          {
+            "filenamePattern": "*.dotm"
+          },
+          {
+            "filenamePattern": "*.rtf"
+          },
+          {
+            "filenamePattern": "*.wps"
+          },
+          {
+            "filenamePattern": "*.wpt"
+          },
+          {
             "filenamePattern": "*.xls"
           },
           {
             "filenamePattern": "*.xlsx"
           },
           {
+            "filenamePattern": "*.xlsm"
+          },
+          {
+            "filenamePattern": "*.xlsb"
+          },
+          {
+            "filenamePattern": "*.xlt"
+          },
+          {
+            "filenamePattern": "*.xltm"
+          },
+          {
+            "filenamePattern": "*.et"
+          },
+          {
+            "filenamePattern": "*.ett"
+          },
+          {
             "filenamePattern": "*.ppt"
           },
           {
             "filenamePattern": "*.pptx"
+          },
+          {
+            "filenamePattern": "*.pptm"
+          },
+          {
+            "filenamePattern": "*.pps"
+          },
+          {
+            "filenamePattern": "*.ppsx"
+          },
+          {
+            "filenamePattern": "*.ppsm"
+          },
+          {
+            "filenamePattern": "*.pot"
+          },
+          {
+            "filenamePattern": "*.potx"
+          },
+          {
+            "filenamePattern": "*.potm"
+          },
+          {
+            "filenamePattern": "*.dps"
+          },
+          {
+            "filenamePattern": "*.dpt"
           }
         ],
         "priority": "default"
@@ -84,7 +153,7 @@
         "wpsOfficeViewer.wpsOffice6Path": {
           "type": "string",
           "default": "",
-          "description": "WPS 安装目录下的 office6 文件夹完整路径。留空则自动在常见位置查找。"
+          "description": "手动兜底路径：包含 wps.exe 的 office6 文件夹（或其版本目录）。优先使用 Windows 注册表自动发现，注册表找不到时才使用此路径。"
         },
         "wpsOfficeViewer.msofficePath": {
           "type": "string",
@@ -104,7 +173,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src/**/*.ts",
-    "test": "npm run compile"
+    "test": "npm run compile && node --test out/test/wps.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
